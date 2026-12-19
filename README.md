@@ -54,6 +54,18 @@ node cli.mjs --endpoint http://127.0.0.1:1234/v1 --model my-model --suite genera
 
 The [50 questions](cases.json) cover classification, extraction, following instructions, summarization, writing, reasoning, coding, review, simulated tool calls and reading context. This suite scores the model alone. Writing and summarization ask it to judge drafts. Coding asks it to trace code or choose a patch. No tools run.
 
+### Compare your scores with mine
+
+Granite chose the right action in 10 of 12 cases on each Mac. Only five answers also got every supporting fact right. In both failure diagnosis cases, Granite chose the right action but missed details in the evidence.
+
+| Approach | Hardware | Right action | Exact answer | Median time |
+| --- | --- | ---: | ---: | ---: |
+| Rules | M4 Pro, 64 GB | 12/12 | 12/12 | <0.1 ms |
+| Granite 4.1 3B, 8-bit | M5 Max, 128 GB | 10/12 | 5/12 | 717 ms |
+| Granite 4.1 3B, 8-bit | M2, 24 GB | 10/12 | 5/12 | 5,683 ms |
+
+The rules encode the policy each prompt asks the model to follow. These scores measure how well each approach follows that policy on 12 synthetic cases. [See the 50-question results and run settings](RESULTS.md) before comparing times.
+
 ## Reference
 
 Run `node cli.mjs --help` for options. With `--json`, each row includes a case ID, category and score for each participant. On job cases, `action` is the rules' decision.
