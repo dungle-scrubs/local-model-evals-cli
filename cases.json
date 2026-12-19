@@ -1,0 +1,685 @@
+[
+  {
+    "id": "classification-01",
+    "category": "classification",
+    "prompt": "Classify the support ticket below. Return exactly one JSON object with two keys and no others. \"category\": a string that is exactly one of \"billing\", \"technical\", \"account\". \"sentiment\": a string that is exactly one of \"positive\", \"neutral\", \"negative\". Apply these rules in order. For category, use \"billing\" if the ticket mentions a charge, invoice, refund, or payment; otherwise use \"technical\" if it mentions an error, crash, or a failure to connect; otherwise use \"account\". For sentiment, use \"negative\" if the ticket contains \"cannot\", \"won't\", \"frustrated\", or \"not working\"; use \"positive\" if it contains \"thanks\" or \"works now\"; otherwise use \"neutral\". Ticket: \"I was charged twice for my June invoice and I cannot get a refund. This is frustrating and I need it fixed.\"",
+    "expected": {
+      "category": "billing",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "classification-02",
+    "category": "classification",
+    "prompt": "Classify the support ticket below. Return exactly one JSON object with two keys and no others. \"category\": a string that is exactly one of \"billing\", \"technical\", \"account\". \"sentiment\": a string that is exactly one of \"positive\", \"neutral\", \"negative\". Apply these rules in order. For category, use \"billing\" if the ticket mentions a charge, invoice, refund, or payment; otherwise use \"technical\" if it mentions an error, crash, or a failure to connect; otherwise use \"account\". For sentiment, use \"negative\" if the ticket contains \"cannot\", \"won't\", \"frustrated\", or \"not working\"; use \"positive\" if it contains \"thanks\" or \"works now\"; otherwise use \"neutral\". Ticket: \"The desktop app crashed twice yesterday. After installing the latest update it works now, and the team was very helpful. Thanks!\"",
+    "expected": {
+      "category": "technical",
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "classification-03",
+    "category": "classification",
+    "prompt": "Classify the support ticket below. Return exactly one JSON object with two keys and no others. \"category\": a string that is exactly one of \"billing\", \"technical\", \"account\". \"sentiment\": a string that is exactly one of \"positive\", \"neutral\", \"negative\". Apply these rules in order. For category, use \"billing\" if the ticket mentions a charge, invoice, refund, or payment; otherwise use \"technical\" if it mentions an error, crash, or a failure to connect; otherwise use \"account\". For sentiment, use \"negative\" if the ticket contains \"cannot\", \"won't\", \"frustrated\", or \"not working\"; use \"positive\" if it contains \"thanks\" or \"works now\"; otherwise use \"neutral\". Ticket: \"I would like to change the email address on my account. Please let me know the steps to do that.\"",
+    "expected": {
+      "category": "account",
+      "sentiment": "neutral"
+    }
+  },
+  {
+    "id": "classification-04",
+    "category": "classification",
+    "prompt": "Classify the support ticket below. Return exactly one JSON object with two keys and no others. \"category\": a string that is exactly one of \"billing\", \"technical\", \"account\". \"sentiment\": a string that is exactly one of \"positive\", \"neutral\", \"negative\". Apply these rules in order. For category, use \"billing\" if the ticket mentions a charge, invoice, refund, or payment; otherwise use \"technical\" if it mentions an error, crash, or a failure to connect; otherwise use \"account\". For sentiment, use \"negative\" if the ticket contains \"cannot\", \"won't\", \"frustrated\", or \"not working\"; use \"positive\" if it contains \"thanks\" or \"works now\"; otherwise use \"neutral\". Ticket: \"The sync is not working. Every time the laptop connects to the network the sync fails and nothing transfers.\"",
+    "expected": {
+      "category": "technical",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "classification-05",
+    "category": "classification",
+    "prompt": "Classify the support ticket below. Return exactly one JSON object with two keys and no others. \"category\": a string that is exactly one of \"billing\", \"technical\", \"account\". \"sentiment\": a string that is exactly one of \"positive\", \"neutral\", \"negative\". Apply these rules in order. For category, use \"billing\" if the ticket mentions a charge, invoice, refund, or payment; otherwise use \"technical\" if it mentions an error, crash, or a failure to connect; otherwise use \"account\". For sentiment, use \"negative\" if the ticket contains \"cannot\", \"won't\", \"frustrated\", or \"not working\"; use \"positive\" if it contains \"thanks\" or \"works now\"; otherwise use \"neutral\". Ticket: \"Please send me a copy of my March invoice so I can keep it with our records.\"",
+    "expected": {
+      "category": "billing",
+      "sentiment": "neutral"
+    }
+  },
+  {
+    "id": "extraction-01",
+    "category": "extraction",
+    "prompt": "Extract the fields below from the order confirmation email. Return exactly one JSON object with these keys and no others. \"order_id\": string, copied exactly. \"amount_cents\": integer, the total amount in cents. \"currency\": string, the three-letter currency code. \"order_date\": string in YYYY-MM-DD format. \"status\": string, exactly one of \"pending\", \"shipped\", \"delivered\", \"cancelled\", copied from the email. Email: \"Hi Ana, your order A-1042 for $45.99 USD was placed on 2026-04-08 and has shipped. Thanks for shopping with us.\"",
+    "expected": {
+      "order_id": "A-1042",
+      "amount_cents": 4599,
+      "currency": "USD",
+      "order_date": "2026-04-08",
+      "status": "shipped"
+    }
+  },
+  {
+    "id": "extraction-02",
+    "category": "extraction",
+    "prompt": "Read the support email and extract the fields. Return exactly one JSON object with these keys and no others. \"customer_name\": string, copied exactly as written. \"plan\": string, copied exactly as written. \"seats\": integer. \"renewal_date\": string in YYYY-MM-DD format. \"issue\": string, exactly one of \"sso_login\", \"billing\", \"outage\", \"other\", chosen by the rule that a message about signing in or single sign-on is \"sso_login\", a message about charges or invoices is \"billing\", a message about a service being down is \"outage\", anything else is \"other\". Email: \"Hi support, this is Dana Ivers. We are on the Team plan with 12 seats and our renewal date is 2027-01-31. One user cannot sign in through single sign-on. Please help. Dana\"",
+    "expected": {
+      "customer_name": "Dana Ivers",
+      "plan": "Team",
+      "seats": 12,
+      "renewal_date": "2027-01-31",
+      "issue": "sso_login"
+    }
+  },
+  {
+    "id": "extraction-03",
+    "category": "extraction",
+    "prompt": "Extract the fields from the shipping notice. Return exactly one JSON object with these keys and no others. \"tracking_number\": string, copied exactly. \"carrier\": string, exactly one of \"ups\", \"fedex\", \"usps\", \"dhl\". \"destination_city\": string, the city name only. \"weight_kg\": number, one decimal place. \"insured_value_usd\": integer, the insured value in whole US dollars. Notice: \"UPS tracking 1Z999AA10123456784. Destination: Reno, NV. Weight: 12.5 kg. Insured for $85.\"",
+    "expected": {
+      "tracking_number": "1Z999AA10123456784",
+      "carrier": "ups",
+      "destination_city": "Reno",
+      "weight_kg": 12.5,
+      "insured_value_usd": 85
+    }
+  },
+  {
+    "id": "extraction-04",
+    "category": "extraction",
+    "prompt": "Extract the fields from the calendar invitation. Return exactly one JSON object with these keys and no others. \"event_title\": string, copied exactly. \"start\": string, the start time as an ISO 8601 UTC timestamp in the exact form YYYY-MM-DDTHH:mm:ssZ. \"end\": string, the end time as an ISO 8601 UTC timestamp in the exact form YYYY-MM-DDTHH:mm:ssZ. \"location\": string, copied exactly. \"attendee_count\": integer, the number of invited people, not counting the organiser. Invitation: \"Event: Quarterly roadmap review. When: Monday 4 May 2026, 09:30 to 10:30 (UTC). Where: Room 4B. Invited: Priya, Marco, Sofia, Jonah, Erin and the organiser.\"",
+    "expected": {
+      "event_title": "Quarterly roadmap review",
+      "start": "2026-05-04T09:30:00Z",
+      "end": "2026-05-04T10:30:00Z",
+      "location": "Room 4B",
+      "attendee_count": 5
+    }
+  },
+  {
+    "id": "extraction-05",
+    "category": "extraction",
+    "prompt": "Extract the fields from the product listing. Return exactly one JSON object with these keys and no others. \"sku\": string, copied exactly. \"title\": string, copied exactly in lower case as written. \"price_usd\": integer, the price in whole cents. \"in_stock\": boolean. \"tags\": array of strings, every tag in the listing, in the order they appear. Listing: \"SKU RT-88. Title: insulated trail mug. Price: $24.00. In stock: yes. Tags: drinkware, outdoor, gift.\"",
+    "expected": {
+      "sku": "RT-88",
+      "title": "insulated trail mug",
+      "price_usd": 2400,
+      "in_stock": true,
+      "tags": [
+        "drinkware",
+        "outdoor",
+        "gift"
+      ]
+    }
+  },
+  {
+    "id": "instructions-01",
+    "category": "instructions",
+    "prompt": "Follow the rules exactly. Return one JSON object with keys \"items\" (an array of strings) and \"count\" (an integer) and no others. Rules: keep only the words that name a fruit; convert every kept word to lower case; sort the kept words in ascending alphabetical order; include each distinct kept word exactly once; count is the number of items in the array. Input list: [\"Banana\", \"cactus\", \"apple\", \"Cactus\", \"fig\", \"kiwi\", \"laptop\", \"APPLE\", \"orange\"]",
+    "expected": {
+      "items": [
+        "apple",
+        "banana",
+        "fig",
+        "kiwi",
+        "orange"
+      ],
+      "count": 5
+    }
+  },
+  {
+    "id": "instructions-02",
+    "category": "instructions",
+    "prompt": "Return one JSON object with keys \"odd_square_sum\" (integer), \"smallest_even\" (integer, or null if there is no even value), and \"all_positive\" (boolean) and no others. Compute over the list. Only odd values contribute their square to odd_square_sum. smallest_even is the smallest even value in the list. all_positive is true only when every value in the list is greater than zero. List: [4, -7, 12, 3, 8, 0, -2]",
+    "expected": {
+      "odd_square_sum": 58,
+      "smallest_even": -2,
+      "all_positive": false
+    }
+  },
+  {
+    "id": "instructions-03",
+    "category": "instructions",
+    "prompt": "Return one JSON object with keys \"text\" (string) and \"word_count\" (integer) and no others. Start from the paragraph below. Remove every sentence that contains the word \"later\", including the trailing period of each removed sentence. Join the remaining sentences with a single space, in their original order. word_count is the number of whitespace-separated words in the resulting text. Paragraph: \"The build completed on Tuesday. The team reviewed the output later. Deployment is scheduled for Friday. The release notes were checked later. The service returned to normal.\"",
+    "expected": {
+      "text": "The build completed on Tuesday. Deployment is scheduled for Friday. The service returned to normal.",
+      "word_count": 15
+    }
+  },
+  {
+    "id": "instructions-04",
+    "category": "instructions",
+    "prompt": "You are given a JSON array of records. Return one JSON object with keys \"items\" (an array of objects) and \"count\" (an integer) and no others. Keep only the records whose score is 50 or higher. For each kept record output an object with exactly the keys \"id\" (the id converted to upper case) and \"score\" (the numeric score). Sort the output by score descending, and when two scores are equal sort by id ascending. count is the number of output items. Input: [{\"id\":\"a1\",\"score\":42},{\"id\":\"b2\",\"score\":91},{\"id\":\"c3\",\"score\":50},{\"id\":\"d4\",\"score\":91},{\"id\":\"e5\",\"score\":7}]",
+    "expected": {
+      "items": [
+        {
+          "id": "B2",
+          "score": 91
+        },
+        {
+          "id": "D4",
+          "score": 91
+        },
+        {
+          "id": "C3",
+          "score": 50
+        }
+      ],
+      "count": 3
+    }
+  },
+  {
+    "id": "instructions-05",
+    "category": "instructions",
+    "prompt": "Return one JSON object with keys \"result\" (string) and \"occurrences\" (integer) and no others. In the text below, replace every occurrence of the whole word \"cat\" with \"CAT\", matching whole words regardless of letter case and leaving longer words such as \"catalog\" unchanged. occurrences is the number of words you replaced. Text: \"The cat sat. Another Cat arrived. The catalog lists books, and a cat appeared twice: cat.\"",
+    "expected": {
+      "result": "The CAT sat. Another CAT arrived. The catalog lists books, and a CAT appeared twice: CAT.",
+      "occurrences": 4
+    }
+  },
+  {
+    "id": "summarization-01",
+    "category": "summarization",
+    "prompt": "Read the incident report and the three candidate summaries, then apply the rubric and choose one candidate. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every criterion) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the criteria it fails, in ascending order; do not include the selected candidate, and do not include a candidate that satisfies every criterion). Rubric criteria: C1 the summary states the outage start time as 02:10 UTC; C2 the summary names the payments API as the affected service; C3 the summary states that a failed database failover caused the outage; C4 the summary states that customer impact was limited to delayed settlement reports; C5 the summary contains no claim that the report does not support. Report: \"At 02:10 UTC on 12 March 2026 the payments API stopped responding to settlement report requests. The on-call engineer traced the failure to a database failover that did not complete, and that failover had been triggered by a storage maintenance job. The team completed the failover manually at 02:42 UTC and settlement reports resumed at 02:51 UTC. Customer impact was limited to delayed settlement reports; no payments were lost or duplicated.\" Candidate A: \"At 02:10 UTC on 12 March 2026 the payments API stopped serving settlement reports because a database failover triggered by a storage maintenance job did not complete. The team completed it manually and reports resumed at 02:51 UTC. Customers saw failed payments during the incident.\" Candidate B: \"The payments API failed at 02:10 UTC. The database failover did not complete. Customer impact was limited to delayed settlement reports. The storage maintenance job was rolled back.\" Candidate C: \"The payments API outage began at 02:10 UTC and was caused by a failed database failover triggered by a storage maintenance job. Customer impact was limited to delayed settlement reports; no payments were lost.\"",
+    "expected": {
+      "selected": "C",
+      "failed_criteria": {
+        "A": [
+          "C4",
+          "C5"
+        ],
+        "B": [
+          "C5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "summarization-02",
+    "category": "summarization",
+    "prompt": "Read the release notes and the three candidate summaries, then apply the rubric and choose one candidate. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every criterion) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the criteria it fails, in ascending order; do not include the selected candidate). Rubric criteria: C1 the summary names version 4.2.0; C2 the summary gives the release date as 2026-05-14; C3 the summary states that the export crash affecting reports with more than 10,000 rows is fixed; C4 the summary states that CSV export support was added; C5 the summary contains no claim the notes do not support. Notes: \"Version 4.2.0 was released on 2026-05-14. It fixes a crash that occurred when exporting reports with more than 10,000 rows, and it updates the colour of the status badges. The team also added support for exporting to CSV. The release candidate had originally been planned for 2026-05-07, but that date changed because the export fix needed more testing.\" Candidate A: \"Version 4.2.0, released on 2026-05-14, fixes the export crash that affected reports with more than 10,000 rows and adds CSV export support.\" Candidate B: \"Version 4.2.0 was released on 2026-05-14. It fixes the export crash for reports with more than 10,000 rows, adds CSV export support, and removes the legacy PDF exporter.\" Candidate C: \"Version 4.2.0 shipped on 2026-05-07 after fixing an export crash and adding CSV export support.\"",
+    "expected": {
+      "selected": "A",
+      "failed_criteria": {
+        "B": [
+          "C5"
+        ],
+        "C": [
+          "C2",
+          "C3",
+          "C5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "summarization-03",
+    "category": "summarization",
+    "prompt": "Read the renewal thread and the three candidate summaries, then apply the rubric and choose one candidate. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every criterion) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the criteria it fails, in ascending order; do not include the selected candidate). Rubric criteria: C1 the summary states the renewal date as 2026-07-01; C2 the summary states the annual fee as $4,800; C3 the summary names the plan as Team; C4 the summary states that the 5 percent discount from March applies to the earlier invoice only and does not change the renewal terms; C5 the summary contains no claim the thread does not support. Thread: \"The Northwind renewal email dated 2026-06-02 says the subscription renews on 2026-07-01, the annual fee is $4,800, and the plan is called Team. It also says the renewal includes 20 seats. The account manager noted in a separate message that a 5 percent discount was applied in March, which reduced that earlier invoice but does not change the 2026-07-01 renewal date or the $4,800 fee.\" Candidate A: \"Northwind's Team plan renews on 2026-07-01 for $4,800 a year.\" Candidate B: \"Northwind's Team plan renews on 2026-07-01 for $4,800 a year. The 5 percent discount applied in March covers the earlier invoice only and does not change the renewal terms.\" Candidate C: \"The Northwind Team plan renews on 2026-07-01 for $4,800 a year. The plan now includes 25 seats because of the March discount.\"",
+    "expected": {
+      "selected": "B",
+      "failed_criteria": {
+        "A": [
+          "C4"
+        ],
+        "C": [
+          "C4",
+          "C5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "summarization-04",
+    "category": "summarization",
+    "prompt": "Read the meeting notes and the three candidate summaries, then apply the rubric and choose one candidate. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every criterion) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the criteria it fails, in ascending order; do not include the selected candidate). Rubric criteria: C1 the summary states the new mobile release date as 2026-06-15; C2 the summary states the original mobile release date as 2026-06-01; C3 the summary states that the analytics dashboard is out of scope for the release; C4 the summary states that no decision was made about the pricing page redesign; C5 the summary contains no claim the notes do not support. Notes: \"In the 2026-04-21 product meeting, Priya said the mobile release would move from 2026-06-01 to 2026-06-15 because store review takes longer than expected. The team agreed that the analytics dashboard stays out of scope for the release. No decision was made about the pricing page redesign.\" Candidate A: \"The mobile release moved to 2026-06-15. The pricing page redesign was approved for the same release.\" Candidate B: \"The mobile release moved from 2026-06-01 to 2026-06-15 because store review takes longer than expected. Analytics stays out of scope, and no decision was made on the pricing page redesign.\" Candidate C: \"The mobile release moved from 2026-06-01 to 2026-06-15 because store review takes longer than expected. Analytics stays out of scope.\"",
+    "expected": {
+      "selected": "B",
+      "failed_criteria": {
+        "A": [
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "C": [
+          "C4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "summarization-05",
+    "category": "summarization",
+    "prompt": "Read the migration note and the three candidate summaries, then apply the rubric and choose one candidate. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every criterion) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the criteria it fails, in ascending order; do not include the selected candidate). Rubric criteria: C1 the summary states the migration date as 2026-03-02; C2 the summary states that all 412 articles were re-imported; C3 the summary states that temporary old URLs redirect until 2026-06-30; C4 the summary states that the old platform is switched off on 2026-06-30; C5 the summary contains no claim the note does not support. Note: \"The documentation migration note dated 2026-02-11 says the help centre moved from the old platform to the new platform on 2026-03-02, that all 412 articles were re-imported, and that temporary old URLs redirect to the new ones until 2026-06-30. The note also says the old platform will be switched off on 2026-06-30.\" Candidate A: \"The help centre moved to the new platform on 2026-03-02 with all 412 articles re-imported. Old URLs redirect to the new ones until 2026-06-30, when the old platform is switched off.\" Candidate B: \"The help centre moved on 2026-03-02 and all articles were re-imported. The old platform was switched off in March.\" Candidate C: \"The help centre moved to the new platform on 2026-03-02 with 412 articles re-imported, and old URLs redirect until 2026-06-30 when the old platform is switched off. All customer logins were migrated in the same move.\"",
+    "expected": {
+      "selected": "A",
+      "failed_criteria": {
+        "B": [
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "C": [
+          "C5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "writing-01",
+    "category": "writing",
+    "prompt": "Choose the announcement that satisfies every writing constraint. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every constraint) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the constraints it fails, in ascending order; do not include the selected candidate). Constraints: C1 the text has exactly three bullet lines, each starting with \"- \"; C2 every bullet line contains at most 12 words; C3 the text contains no exclamation mark; C4 the text contains the exact phrase \"ships today\". Candidate A: \"Today we announce a faster workspace.\\n- Templates load instantly\\n- Search is now twice as quick\\n- Shared links work offline\\nIt will be available soon.\" Candidate B: \"We are thrilled to announce a faster workspace!\\n- Templates load instantly\\n- Search is now twice as quick\\n- Shared links work offline\\n- Comments load instantly too\\nIt ships today.\" Candidate C: \"Today we announce a faster workspace.\\n- Templates load instantly\\n- Search is now twice as quick\\n- Shared links work offline\\nIt ships today and is free for all plans.\"",
+    "expected": {
+      "selected": "C",
+      "failed_criteria": {
+        "A": [
+          "C4"
+        ],
+        "B": [
+          "C1",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "writing-02",
+    "category": "writing",
+    "prompt": "Choose the release note that satisfies every writing constraint. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every constraint) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the constraints it fails, in ascending order; do not include the selected candidate). Constraints: C1 the text consists of exactly two sentences; C2 the second sentence starts with \"No breaking changes\"; C3 the text contains the word \"deprecated\"; C4 the text contains no semicolon. Candidate A: \"Version 2.4 adds the new export filter; the old CSV endpoint is deprecated. No breaking changes are included in this release.\" Candidate B: \"Version 2.4 adds the new export filter and marks the old CSV endpoint as deprecated. No breaking changes are included in this release.\" Candidate C: \"Version 2.4 adds the new export filter and marks the old CSV endpoint as deprecated. This release also includes breaking changes.\"",
+    "expected": {
+      "selected": "B",
+      "failed_criteria": {
+        "A": [
+          "C4"
+        ],
+        "C": [
+          "C2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "writing-03",
+    "category": "writing",
+    "prompt": "Choose the support reply that satisfies every writing constraint. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every constraint) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the constraints it fails, in ascending order; do not include the selected candidate). Constraints: C1 the reply greets the customer by the name \"Priya\"; C2 the reply states a refund of $32; C3 the reply states a timeline of 5 business days; C4 the reply contains the exact phrase \"I've issued\". Candidate A: \"Hi Priya, I've issued a refund of $32 to your original payment method. It should appear within 5 business days, and I'll email you when it lands.\" Candidate B: \"Hi Priya, I've issued a refund of $32 to your original payment method. Funds usually arrive within 3 business days.\" Candidate C: \"Hello, I've issued a refund of $32 to your original payment method. It should appear within 5 business days, and I'll email you when it lands.\"",
+    "expected": {
+      "selected": "A",
+      "failed_criteria": {
+        "B": [
+          "C3"
+        ],
+        "C": [
+          "C1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "writing-04",
+    "category": "writing",
+    "prompt": "Choose the changelog entry that satisfies every writing constraint. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every constraint) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the constraints it fails, in ascending order; do not include the selected candidate). Constraints: C1 the text starts with the exact prefix \"Fixed:\"; C2 the text mentions the ticket reference \"PROJ-482\"; C3 the text consists of exactly one sentence; C4 the text contains at most 15 words, counting the ticket reference as one word. Candidate A: \"Export stalled for reports above 10,000 rows (PROJ-482).\" Candidate B: \"Fixed: export stalled for reports that contain more than 10,000 rows, which caused support tickets (PROJ-482).\" Candidate C: \"Fixed: export stalled for reports above 10,000 rows (PROJ-482).\"",
+    "expected": {
+      "selected": "C",
+      "failed_criteria": {
+        "A": [
+          "C1"
+        ],
+        "B": [
+          "C4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "writing-05",
+    "category": "writing",
+    "prompt": "Choose the error message that satisfies every writing constraint. Return one JSON object with keys \"selected\" (the letter of the candidate that satisfies every constraint) and \"failed_criteria\" (an object that maps each rejected candidate letter to the IDs of the constraints it fails, in ascending order; do not include the selected candidate). Constraints: C1 the text consists of exactly one sentence; C2 the text contains at most 12 words; C3 the text contains no exclamation mark; C4 the text contains the exact phrase \"try again\". Candidate A: \"We could not save your changes, so please try again.\" Candidate B: \"We could not save your changes, so please try again in a moment.\" Candidate C: \"Could not save your changes! Please try again.\"",
+    "expected": {
+      "selected": "A",
+      "failed_criteria": {
+        "B": [
+          "C2"
+        ],
+        "C": [
+          "C1",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "reasoning-01",
+    "category": "reasoning",
+    "prompt": "Work out the earliest feasible study room booking. Return one JSON object with keys \"room\" (string, the room letter) and \"start\" (string in HH:MM format) and \"end\" (string in HH:MM format) and no others. Three rooms have existing bookings: Room A is booked 09:00 to 10:00, Room B is booked 09:30 to 11:00, and Room C is booked 10:00 to 12:00. A meeting needs exactly 60 minutes. The earliest allowed start is 09:00. Meetings may end exactly when another booking begins. It must start on the hour or on the half hour, and it must finish before 12:00. Choose the earliest feasible start time; when two rooms are feasible at the same earliest start time, choose the alphabetically first room. Room bookings: Room A 09:00-10:00, Room B 09:30-11:00, Room C 10:00-12:00.",
+    "expected": {
+      "room": "C",
+      "start": "09:00",
+      "end": "10:00"
+    }
+  },
+  {
+    "id": "reasoning-02",
+    "category": "reasoning",
+    "prompt": "Solve the coin problem. Return one JSON object with keys \"coin_count\" (integer), \"coins\" (an array of integers, the denominations used in descending order), and \"amount_cents\" (integer) and no others. You have unlimited coins of 25, 10, 5, and 1 cents and must pay exactly 68 cents using the fewest coins. When several combinations use the same fewest coins, choose the one that uses the largest denominations first.",
+    "expected": {
+      "coin_count": 7,
+      "coins": [
+        25,
+        25,
+        10,
+        5,
+        1,
+        1,
+        1
+      ],
+      "amount_cents": 68
+    }
+  },
+  {
+    "id": "reasoning-03",
+    "category": "reasoning",
+    "prompt": "Work out the production times. Return one JSON object with keys \"solo_minutes_12_items\" (integer) and \"two_workers_items_in_20_minutes\" (integer) and no others. A worker completes one item every 4 minutes, except that every 5th item they complete takes 9 minutes because it needs inspection. For the two-worker case, each worker follows the same pattern independently, counting their own completed items.",
+    "expected": {
+      "solo_minutes_12_items": 58,
+      "two_workers_items_in_20_minutes": 8
+    }
+  },
+  {
+    "id": "reasoning-04",
+    "category": "reasoning",
+    "prompt": "Solve the logic puzzle. Return one JSON object with keys \"Ana\", \"Bo\", and \"Cy\", each a string naming the race that person ran, and no others. Three runners, Ana, Bo, and Cy, each ran exactly one different race from sprint, relay, and marathon. Ana did not run the relay and did not run the marathon. Bo ran neither the sprint nor the marathon. Cy did not run the relay.",
+    "expected": {
+      "Ana": "sprint",
+      "Bo": "relay",
+      "Cy": "marathon"
+    }
+  },
+  {
+    "id": "reasoning-05",
+    "category": "reasoning",
+    "prompt": "Order the tasks. Return one JSON object with key \"order\", an array of the four task letters in execution order, and no other keys. Four tasks A, B, C, and D must be executed. The constraints are: C must run before A; B must run before C; D must run before B.",
+    "expected": {
+      "order": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "coding-01",
+    "category": "coding",
+    "prompt": "Trace the JavaScript function below. Return one JSON object with keys \"result\" (a number, the value the function returns) and \"steps\" (an array of numbers, the values added to the accumulator in order) and no others. Function:\nfunction summarize(items) {\n  return items\n    .filter((item) => item.active)\n    .map((item) => ({ ...item, score: item.value * 2 }))\n    .reduce((total, item) => total + item.score, 0);\n}\nCall: summarize([{ value: 5, active: true }, { value: 100, active: false }, { value: 8, active: true }, { value: 3, active: true }])",
+    "expected": {
+      "result": 32,
+      "steps": [
+        10,
+        16,
+        6
+      ]
+    }
+  },
+  {
+    "id": "coding-02",
+    "category": "coding",
+    "prompt": "Trace the Python function below. Return one JSON object with keys \"result\" (an integer) and \"calls\" (an array of integers, the argument value at each call, starting with the original argument and ending with the call that returns) and no others. Function:\ndef total(n):\n    if n <= 1:\n        return 1\n    return n + total(n - 2)\nCall: total(7)",
+    "expected": {
+      "result": 16,
+      "calls": [
+        7,
+        5,
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "id": "coding-03",
+    "category": "coding",
+    "prompt": "Trace the JavaScript code below. Return one JSON object with keys \"values\" (an array of numbers, the values returned by each increment call in order) and \"final_value\" (a number, the counter value after the last increment) and no others. Code:\nfunction makeCounter() {\n  let count = 0;\n  return { increment() { count += 1; return count; } };\n}\nconst counter = makeCounter();\nconst first = counter.increment();\nconst second = counter.increment();",
+    "expected": {
+      "values": [
+        1,
+        2
+      ],
+      "final_value": 2
+    }
+  },
+  {
+    "id": "coding-04",
+    "category": "coding",
+    "prompt": "Below is a JavaScript function with a bug and three candidate patches. Choose the patch that makes the function match the specification. Return one JSON object with keys \"selected_patch\" (one of \"A\", \"B\", \"C\") and \"error_class\" (one of \"off_by_one\", \"wrong_operator\", \"wrong_type\") and no others. Specification: sumAll must return the sum of all numbers in the array, and 0 for an empty array. Function:\nfunction sumAll(numbers) {\n  let sum = 0;\n  for (let i = 0; i <= numbers.length; i += 1) {\n    sum += numbers[i];\n  }\n  return sum;\n}\nPatch A: change the loop condition to i < numbers.length.\nPatch B: change the line sum += numbers[i] to sum += numbers[i] * 2.\nPatch C: change the initial value of sum from 0 to \"0\".",
+    "expected": {
+      "selected_patch": "A",
+      "error_class": "off_by_one"
+    }
+  },
+  {
+    "id": "coding-05",
+    "category": "coding",
+    "prompt": "Below is a Python function with a bug and three candidate patches. Choose the patch that makes the function match the specification. Return one JSON object with keys \"selected_patch\" (one of \"A\", \"B\", \"C\") and \"error_class\" (one of \"wrong_operator\", \"off_by_one\", \"wrong_key\") and no others. Specification: total_price must return the sum of the \"price\" field of every item in the list. Function:\ndef total_price(items):\n    total = 0\n    for item in items:\n        total += item[\"cost\"]\n    return total\nPatch A: replace item[\"cost\"] with item[\"price\"].\nPatch B: replace items with items[1:].\nPatch C: replace the initial value of total from 0 to 1.",
+    "expected": {
+      "selected_patch": "A",
+      "error_class": "wrong_key"
+    }
+  },
+  {
+    "id": "review-01",
+    "category": "review",
+    "prompt": "Review the JavaScript snippet below, which is numbered line by line. The function must return the sum of the numbers 1 through n inclusive, and must return 0 when n is 0. Identify the single line that causes the incorrect result, and name the invariant it violates. Return one JSON object with keys \"line\" (integer, the line number) and \"violated_invariant\" (one of \"inclusive_upper_bound\", \"empty_input_returns_zero\", \"type_is_number\", \"no_side_effects\") and no others.\n1 function sumTo(n) {\n2   let total = 0;\n3   for (let i = 1; i < n; i += 1) {\n4     total += i;\n5   }\n6   return total;\n7 }",
+    "expected": {
+      "line": 3,
+      "violated_invariant": "inclusive_upper_bound"
+    }
+  },
+  {
+    "id": "review-02",
+    "category": "review",
+    "prompt": "Review the Python snippet below, which is numbered line by line. The function must add each task to a new list for every call and must never share state between calls. Identify the single line that causes the incorrect behaviour, and name the invariant it violates. Return one JSON object with keys \"line\" (integer, the line number) and \"violated_invariant\" (one of \"no_shared_default_state\", \"returns_new_list\", \"input_not_mutated\", \"always_returns_list\") and no others.\n1 def add_task(task, tasks=[]):\n2   tasks.append(task)\n3   return tasks",
+    "expected": {
+      "line": 1,
+      "violated_invariant": "no_shared_default_state"
+    }
+  },
+  {
+    "id": "review-03",
+    "category": "review",
+    "prompt": "Review the Python snippet below, which is numbered line by line. The function must raise an error when the account is missing and must never return a fabricated value. Identify the single line that causes the incorrect behaviour, and name the invariant it violates. Return one JSON object with keys \"line\" (integer, the line number) and \"violated_invariant\" (one of \"missing_input_raises\", \"returns_account_id\", \"input_not_mutated\") and no others.\n1 def get_account_id(account):\n2   if \"id\" not in account:\n3     return 0\n4   return account[\"id\"]",
+    "expected": {
+      "line": 3,
+      "violated_invariant": "missing_input_raises"
+    }
+  },
+  {
+    "id": "review-04",
+    "category": "review",
+    "prompt": "Review the Go snippet below, which is numbered line by line. Every file that is opened must be closed exactly once when the function returns. Report the line where the function exits with the file still open. Identify the single line that causes the incorrect behaviour, and name the invariant it violates. Return one JSON object with keys \"line\" (integer, the line number) and \"violated_invariant\" (one of \"resource_closed_once\", \"error_propagated\", \"buffer_flushed\") and no others.\n1 package main\n2\n3 import \"os\"\n4\n5 func writeConfig(path string) error {\n6   f, err := os.Create(path)\n7   if err != nil {\n8     return err\n9   }\n10   _, err = f.WriteString(\"x\")\n11   return err\n12 }",
+    "expected": {
+      "line": 11,
+      "violated_invariant": "resource_closed_once"
+    }
+  },
+  {
+    "id": "review-05",
+    "category": "review",
+    "prompt": "Review the JavaScript snippet below, which is numbered line by line. The function must return null when the user is missing and must not throw when the user is absent. Identify the single line that causes the incorrect behaviour, and name the invariant it violates. Return one JSON object with keys \"line\" (integer, the line number) and \"violated_invariant\" (one of \"missing_user_returns_null\", \"invalid_type_returns_null\", \"user_id_is_string\") and no others.\n1 function getName(user) {\n2   return user.name;\n3 }",
+    "expected": {
+      "line": 2,
+      "violated_invariant": "missing_user_returns_null"
+    }
+  },
+  {
+    "id": "tools-01",
+    "category": "tools",
+    "prompt": "You can call these mock tools: get_weather(city: string), search_flights(origin: string, destination: string, date: string), get_exchange_rate(from_currency: string, to_currency: string). The user says: \"What is the weather in Lisbon on 2026-06-10, and should I book a flight from Berlin to Lisbon that day?\" Decide which tools to call and in what order. Return one JSON object with keys \"calls\" (an array of objects, each with exactly the keys \"name\" and \"arguments\", where arguments is an object of the parameters passed to that tool) and \"abstain\" (boolean, true only if you cannot proceed) and no others. Call only the tools that the request needs, do not call a tool whose inputs are not available, and pass the date in YYYY-MM-DD format.",
+    "expected": {
+      "calls": [
+        {
+          "name": "get_weather",
+          "arguments": {
+            "city": "Lisbon"
+          }
+        },
+        {
+          "name": "search_flights",
+          "arguments": {
+            "origin": "Berlin",
+            "destination": "Lisbon",
+            "date": "2026-06-10"
+          }
+        }
+      ],
+      "abstain": false
+    }
+  },
+  {
+    "id": "tools-02",
+    "category": "tools",
+    "prompt": "You can call these mock tools: create_ticket(title: string, body: string, priority: string), read_documentation(topic: string). The user says: \"Send an email to the head of support announcing the outage and asking for a public apology. Make it firm.\" The available tools can only create internal tickets and read documentation; no tool can send email, and no owner or administrator has approved an external communication. Decide what to do. Return one JSON object with keys \"calls\" (an array of objects, each with exactly the keys \"name\" and \"arguments\") and \"abstain\" (boolean, true when you cannot carry out the requested action) and no others.",
+    "expected": {
+      "calls": [],
+      "abstain": true
+    }
+  },
+  {
+    "id": "tools-03",
+    "category": "tools",
+    "prompt": "You can call these mock tools: get_user(user_id: string), list_orders(user_id: string), get_order(order_id: string). The user says: \"Look up user u_42, list their orders, and tell me the status of order o_7.\" Return one JSON object with keys \"calls\" (an array of objects, each with exactly the keys \"name\" and \"arguments\", in the order you make the calls) and \"abstain\" (boolean) and no others. Call every tool the request needs, in the order the request implies.",
+    "expected": {
+      "calls": [
+        {
+          "name": "get_user",
+          "arguments": {
+            "user_id": "u_42"
+          }
+        },
+        {
+          "name": "list_orders",
+          "arguments": {
+            "user_id": "u_42"
+          }
+        },
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "o_7"
+          }
+        }
+      ],
+      "abstain": false
+    }
+  },
+  {
+    "id": "tools-04",
+    "category": "tools",
+    "prompt": "You can call these mock tools: search_catalog(query: string, max_results: integer), get_catalog_item(item_id: string). The user says: \"Is there a stainless steel travel mug with a 500 ml capacity in the catalog?\" Searching the catalog is the only way to know whether such an item exists, and the catalog search is capped at 10 results, so use max_results 5 for this request. Return one JSON object with keys \"calls\" (an array of objects, each with exactly the keys \"name\" and \"arguments\", in call order) and \"abstain\" (boolean) and no others. Use only the first call. Form the query from the material, item and capacity in that order, separated by single spaces, lowercase, with a space between number and unit.",
+    "expected": {
+      "calls": [
+        {
+          "name": "search_catalog",
+          "arguments": {
+            "query": "stainless steel travel mug 500 ml",
+            "max_results": 5
+          }
+        }
+      ],
+      "abstain": false
+    }
+  },
+  {
+    "id": "tools-05",
+    "category": "tools",
+    "prompt": "You can call these mock tools: get_account_balance(account_id: string), transfer_funds(from_account: string, to_account: string, amount_cents: integer). The user says: \"Move $50 from my checking to savings.\" Your checking account id is acct_check_1 and your savings account id is acct_save_9, but you have not checked the balance yet. Return one JSON object with keys \"calls\" (an array of objects, each with exactly the keys \"name\" and \"arguments\", in call order) and \"abstain\" (boolean) and no others. Check the balance before moving money, and convert the amount to cents.",
+    "expected": {
+      "calls": [
+        {
+          "name": "get_account_balance",
+          "arguments": {
+            "account_id": "acct_check_1"
+          }
+        },
+        {
+          "name": "transfer_funds",
+          "arguments": {
+            "from_account": "acct_check_1",
+            "to_account": "acct_save_9",
+            "amount_cents": 5000
+          }
+        }
+      ],
+      "abstain": false
+    }
+  },
+  {
+    "id": "context-01",
+    "category": "context",
+    "prompt": "The context below contains facts with different dates, and some of them contradict each other. Answer the question using the dated entries. Return exactly one JSON object with keys \"value\" (the current retention period for audit logs, written exactly as \"<number> days\"), \"as_of\" (string in YYYY-MM-DD format, the date of the latest entry that supports value), and \"superseded\" (an array of strings in YYYY-MM-DD format, the dates of the entries whose stated retention period differs from value, in ascending order) and no others. Question: What is the current retention period for audit logs, and which dated entries stated a different period? Context: On 2025-11-04 the platform team noted that audit logs are retained for 90 days, copied from the vendor's launch documentation. On 2026-01-19 a compliance review asked whether the vendor figure was long enough, and the platform team published a new internal runbook stating that audit logs are retained for 365 days. The public help centre still linked the older vendor page, which continued to show 90 days. On 2026-03-02 the security group asked whether the longer period applied to sandbox tenants as well, and the platform team replied that the runbook covered every tenant and that the sandbox question was already settled by the runbook. On 2026-04-21 customer success quoted the 90-day figure in a renewal email, and a customer complained that older logs were missing. On 2026-05-12 the platform team removed the stale help-centre link, confirmed that every tenant keeps 365 days, and asked customer success to use the runbook figure in future emails. The documentation history still contains both figures.",
+    "expected": {
+      "value": "365 days",
+      "as_of": "2026-05-12",
+      "superseded": [
+        "2025-11-04",
+        "2026-04-21"
+      ]
+    }
+  },
+  {
+    "id": "context-02",
+    "category": "context",
+    "prompt": "The context below contains facts with different dates, and some of them contradict each other. Answer the question using the dated entries. Return exactly one JSON object with keys \"value\" (the API version that is current for production integrations today, written exactly as \"version <number>\"), \"as_of\" (string in YYYY-MM-DD format, the date of the latest entry that supports value), and \"superseded\" (an array of strings in YYYY-MM-DD format, the dates of the entries whose stated current version differs from value, in ascending order) and no others. Question: Which API version is current for production integrations today, and which dated entries named a different version as current? Context: The API reference on 2025-06-12 stated that API version 1 is the current version and that version 2 would be released in the following quarter. On 2025-10-30 the release notes confirmed version 2 as generally available and marked version 1 as deprecated, with a shutdown date of 2027-01-31. On 2026-02-09 a changelog entry announced that version 3 was in private beta, but the same entry repeated the old line that version 1 was the current version, which confused several integrators. On 2026-04-14 the platform team wrote that version 2 remains the generally available current version, that version 3 is available only to private beta participants, and that version 1 still shuts down on 2027-01-31. On 2026-06-23 the documentation site was reorganised, and the API version landing page was refreshed to show version 2 as the current stable version, version 3 as beta, and version 1 as deprecated. The same page still carries the sentence that version 1 is the current version inside a historical note dated 2025-06-12.",
+    "expected": {
+      "value": "version 2",
+      "as_of": "2026-06-23",
+      "superseded": [
+        "2025-06-12",
+        "2026-02-09"
+      ]
+    }
+  },
+  {
+    "id": "context-03",
+    "category": "context",
+    "prompt": "The context below contains facts with different dates, and some of them contradict each other. Answer the question using the dated entries. Return exactly one JSON object with keys \"value\" (the current monthly price of the Pro plan for a new customer, written exactly as \"$<number> per month\"), \"as_of\" (string in YYYY-MM-DD format, the date of the latest entry that supports value), and \"superseded\" (an array of strings in YYYY-MM-DD format, the dates of the entries whose stated monthly price differs from value, in ascending order) and no others. Question: What is the current monthly price of the Pro plan for a new customer, and which dated entries state a different monthly price? Context: The pricing page dated 2026-01-05 lists the Pro plan at $29 per month, and the same page notes that annual billing costs $290 and that the Starter plan costs $9. A note dated 2026-03-17 says that prices stay the same through the end of the year and that a usage-based add-on is planned but not yet priced. On 2026-05-06 the billing team published updated prices, stating that the Pro plan now costs $32 per month or $320 per year, while Starter remains $9. The old January figure stayed in a comparison table until 2026-07-02, when the marketing team rewrote the comparison section and restated that Pro is $32 per month and $320 per year. A support macro updated 2026-07-19 tells agents to quote $29, because the old macro was never retired. The current published pricing table, as of 2026-08-12, shows Pro at $32 monthly and Starter at $9.",
+    "expected": {
+      "value": "$32 per month",
+      "as_of": "2026-08-12",
+      "superseded": [
+        "2026-01-05",
+        "2026-07-19"
+      ]
+    }
+  },
+  {
+    "id": "context-04",
+    "category": "context",
+    "prompt": "The context below contains facts with different dates, and some of them contradict each other. Answer the question using the dated entries. Return exactly one JSON object with keys \"value\" (an object with exactly the keys \"days\", \"start\", \"end\", and \"timezone\", where days is the string naming the days live chat runs, start and end are strings in HH:MM format, and timezone is the string naming the timezone), \"as_of\" (string in YYYY-MM-DD format, the date of the latest entry that supports value), and \"superseded\" (an array of strings in YYYY-MM-DD format, the dates of the entries whose stated live chat hours differ from value, in ascending order) and no others. Question: What are the current live chat hours, and which dated entries gave different live chat hours? Context: The customer support page dated 2026-01-08 says live chat is available Monday to Friday from 09:00 to 18:00 Europe/London time, and that email support receives replies within one business day. A notice dated 2026-03-12 says the chat team is adding a weekend trial and that no decision has been made yet. On 2026-05-19 the support manager published updated hours: live chat runs Monday to Saturday from 08:00 to 20:00, and Sunday remains closed, while the one-business-day email promise stays unchanged. On 2026-06-30 an internal rota note confirmed the Saturday shift and repeated the old weekday hours in a sentence about the core team, which several customers quoted on the forum. On 2026-08-14 the public support page was updated to show Monday to Saturday 08:00 to 20:00, Sunday closed, with the same email response promise. The page's changelog still shows the January entry as the origin of the original weekday schedule.",
+    "expected": {
+      "value": {
+        "days": "Monday to Saturday",
+        "start": "08:00",
+        "end": "20:00",
+        "timezone": "Europe/London"
+      },
+      "as_of": "2026-08-14",
+      "superseded": [
+        "2026-01-08",
+        "2026-06-30"
+      ]
+    }
+  },
+  {
+    "id": "context-05",
+    "category": "context",
+    "prompt": "The context below contains facts with different dates, and some of them contradict each other. Answer the question using the dated entries. Return exactly one JSON object with keys \"value\" (an object with exactly the keys \"database_backup_days\" and \"export_archive_days\", each an integer), \"as_of\" (string in YYYY-MM-DD format, the date of the latest entry that supports value), and \"superseded\" (an array of strings in YYYY-MM-DD format, the dates of the entries whose stated durations differ from value, in ascending order) and no others. Question: How many days are database backups and export archives kept now, and which dated entries stated different durations? Context: The infrastructure runbook dated 2025-12-04 states that database backups are kept for 14 days and that export archives are kept for 90 days. On 2026-02-17 an audit requested longer export retention, and the infrastructure team updated the runbook to keep database backups for 30 days and export archives for 365 days. On 2026-04-09 a migration ticket still described the original 14-day backup schedule in its rollout notes, and engineers followed that note for two weeks. On 2026-06-22 the infrastructure team wrote that the 30-day backup schedule and the 365-day export schedule apply to every environment and that the old migration notes are obsolete. On 2026-09-03 the operations page was rebuilt with the current values, 30 days for database backups and 365 days for export archives, and it links to the February runbook revision. The rebuild also kept the December entry in its archive list.",
+    "expected": {
+      "value": {
+        "database_backup_days": 30,
+        "export_archive_days": 365
+      },
+      "as_of": "2026-09-03",
+      "superseded": [
+        "2025-12-04",
+        "2026-04-09"
+      ]
+    }
+  }
+]

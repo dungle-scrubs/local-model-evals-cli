@@ -1,0 +1,25 @@
+{
+  "name": "@dungle-scrubs/local-model-evals-cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "local-model-evals": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "jobs.mjs",
+    "rules.mjs",
+    "grade.mjs",
+    "cases.json"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.mjs --demo"
+  },
+  "description": "See when simple rules can match a local model on operational decisions."
+}
